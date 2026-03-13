@@ -7,14 +7,15 @@ export const blogPost = defineType({
   fields: [
     defineField({ name: 'slug', type: 'slug', options: { source: 'title.en' }, validation: r => r.required() }),
     defineField({ name: 'title', type: 'object', fields: [
-      { name: 'en', type: 'string' }, { name: 'ar', type: 'string' },
+      { name: 'en', type: 'string', title: 'Title (EN)', validation: (r: any) => r.required() },
+      { name: 'ar', type: 'string', title: 'Title (AR)' },
     ]}),
     defineField({ name: 'body', type: 'object', fields: [
       { name: 'en', type: 'array', of: [{ type: 'block' }] },
       { name: 'ar', type: 'array', of: [{ type: 'block' }] },
     ]}),
     defineField({ name: 'coverImage', type: 'image', options: { hotspot: true } }),
-    defineField({ name: 'publishedAt', type: 'datetime' }),
+    defineField({ name: 'publishedAt', type: 'datetime', initialValue: () => new Date().toISOString() }),
     defineField({ name: 'author', type: 'object', fields: [
       { name: 'name', type: 'object', fields: [
         { name: 'en', type: 'string' }, { name: 'ar', type: 'string' },

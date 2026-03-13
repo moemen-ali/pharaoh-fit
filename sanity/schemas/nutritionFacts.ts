@@ -4,7 +4,9 @@ export const nutritionFacts = defineType({
   name: 'nutritionFacts',
   title: 'Nutrition Facts',
   type: 'document',
+  preview: { select: { title: 'name' } },
   fields: [
+    defineField({ name: 'name', type: 'string', title: 'Internal Name (e.g. "Power Bar")' }),
     defineField({ name: 'servingSize', type: 'string' }),
     defineField({ name: 'calories', type: 'number' }),
     defineField({ name: 'protein', type: 'number' }),
@@ -22,6 +24,10 @@ export const nutritionFacts = defineType({
       of: [{ type: 'string' }],
       options: { list: ['gluten', 'nuts', 'dairy', 'soy'] },
     }),
-    defineField({ name: 'certifications', type: 'array', of: [{ type: 'string' }] }),
+    defineField({
+      name: 'certifications', type: 'array',
+      of: [{ type: 'string' }],
+      options: { list: ['Halal', 'Kosher', 'Vegan', 'GMP', 'No Preservatives'] },
+    }),
   ],
 })
