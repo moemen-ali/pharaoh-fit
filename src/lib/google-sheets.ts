@@ -1,17 +1,24 @@
 import { google } from 'googleapis'
+import type { Locale } from '@/types'
 
 function getSheets() {
+  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL
+  const key = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n')
+  const sheetId = process.env.GOOGLE_SHEET_ID
+
+  if (!email || !key || !sheetId) {
+    throw new Error('Missing required Google Sheets environment variables')
+  }
+
   const auth = new google.auth.GoogleAuth({
     credentials: {
-      client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+      client_email: email,
+      private_key: key,
     },
     scopes: ['https://www.googleapis.com/auth/spreadsheets'],
   })
-  return google.sheets({ version: 'v4', auth })
+  return { sheets: google.sheets({ version: 'v4', auth }), sheetId }
 }
-
-const SHEET_ID = process.env.GOOGLE_SHEET_ID!
 
 export type OrderInput = {
   name: string
@@ -19,17 +26,17 @@ export type OrderInput = {
   city: string
   products: Array<{ productId: string; name: string; qty: number }>
   notes: string
-  locale: 'en' | 'ar'
+  locale: Locale
 }
 
 export async function appendOrderRow(input: OrderInput) {
-  const sheets = getSheets()
+  const { sheets, sheetId } = getSheets()
   const productsStr = input.products
     .map(p => `${p.name} x${p.qty}`)
     .join(', ')
 
   await sheets.spreadsheets.values.append({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: sheetId,
     range: 'Orders!A:H',
     valueInputOption: 'USER_ENTERED',
     requestBody: {
@@ -54,13 +61,13 @@ export type ContactInput = {
   type: 'general' | 'b2b' | 'press' | 'other'
   company?: string
   message: string
-  locale: 'en' | 'ar'
+  locale: Locale
 }
 
 export async function appendContactRow(input: ContactInput) {
-  const sheets = getSheets()
+  const { sheets, sheetId } = getSheets()
   await sheets.spreadsheets.values.append({
-    spreadsheetId: SHEET_ID,
+    spreadsheetId: sheetId,
     range: 'Contact!A:H',
     valueInputOption: 'USER_ENTERED',
     requestBody: {
