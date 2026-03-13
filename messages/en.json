@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "shop": "Shop",
+    "about": "About",
+    "nutrition": "Nutrition",
+    "blog": "Blog",
+    "contact": "Contact",
+    "order": "Order Now"
+  },
+  "shop": {
+    "title": "Shop All Products",
+    "filter_all": "All",
+    "filter_muscle": "Muscle",
+    "filter_weight_loss": "Weight Loss",
+    "filter_energy": "Energy",
+    "sort_protein": "Protein",
+    "sort_price": "Price",
+    "sort_calories": "Calories",
+    "showing": "{count} products"
+  },
+  "order": {
+    "title": "Place Your Order",
+    "subtitle": "We'll confirm via WhatsApp within 24 hours",
+    "name": "Full Name",
+    "phone": "Phone (WhatsApp)",
+    "city": "City",
+    "notes": "Notes (optional)",
+    "submit": "Place Order",
+    "success": "Order submitted! We'll confirm via WhatsApp.",
+    "error": "Something went wrong. Please try again."
+  },
+  "nutrition": {
+    "title": "Nutrition Hub",
+    "subtitle": "Compare all products. Know your macros. Fuel smart.",
+    "calculator_title": "Macro Calculator",
+    "weight_label": "Your weight",
+    "goal_muscle": "Muscle Gain",
+    "goal_loss": "Weight Loss",
+    "goal_maintenance": "Maintenance",
+    "result": "Daily protein target: {grams}g"
+  },
+  "blog": {
+    "title": "The Pharaoh Files"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "type_general": "General",
+    "type_b2b": "B2B Partnership",
+    "type_press": "Press",
+    "type_other": "Other",
+    "submit": "Send Message",
+    "success": "Message sent! We'll be in touch soon."
+  },
+  "common": {
+    "view_product": "View Product",
+    "order_now": "Order Now",
+    "egp": "EGP",
+    "protein": "Protein",
+    "calories": "Calories",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "fiber": "Fiber"
+  }
+}

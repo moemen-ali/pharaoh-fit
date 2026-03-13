@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "shop": "المتجر",
+    "about": "عن العلامة",
+    "nutrition": "التغذية",
+    "blog": "المدونة",
+    "contact": "تواصل معنا",
+    "order": "اطلب الآن"
+  },
+  "shop": {
+    "title": "تسوق جميع المنتجات",
+    "filter_all": "الكل",
+    "filter_muscle": "بناء العضلات",
+    "filter_weight_loss": "إنقاص الوزن",
+    "filter_energy": "طاقة",
+    "sort_protein": "بروتين",
+    "sort_price": "السعر",
+    "sort_calories": "سعرات",
+    "showing": "{count} منتجات"
+  },
+  "order": {
+    "title": "قدّم طلبك",
+    "subtitle": "سنؤكد عبر واتساب خلال 24 ساعة",
+    "name": "الاسم الكامل",
+    "phone": "رقم الهاتف (واتساب)",
+    "city": "المدينة",
+    "notes": "ملاحظات (اختياري)",
+    "submit": "إرسال الطلب",
+    "success": "تم إرسال طلبك! سنتواصل عبر واتساب.",
+    "error": "حدث خطأ. يرجى المحاولة مجدداً."
+  },
+  "nutrition": {
+    "title": "مركز التغذية",
+    "subtitle": "قارن جميع المنتجات. اعرف ماكروك. تغذى بذكاء.",
+    "calculator_title": "حاسبة الماكرو",
+    "weight_label": "وزنك",
+    "goal_muscle": "بناء العضلات",
+    "goal_loss": "إنقاص الوزن",
+    "goal_maintenance": "الحفاظ على الوزن",
+    "result": "هدف البروتين اليومي: {grams}g"
+  },
+  "blog": {
+    "title": "ملفات الفرعون"
+  },
+  "contact": {
+    "title": "تواصل معنا",
+    "type_general": "عام",
+    "type_b2b": "شراكة تجارية",
+    "type_press": "صحافة",
+    "type_other": "أخرى",
+    "submit": "إرسال الرسالة",
+    "success": "تم الإرسال! سنتواصل معك قريباً."
+  },
+  "common": {
+    "view_product": "عرض المنتج",
+    "order_now": "اطلب الآن",
+    "egp": "ج.م",
+    "protein": "بروتين",
+    "calories": "سعرات",
+    "carbs": "كربوهيدرات",
+    "fat": "دهون",
+    "fiber": "ألياف"
+  }
+}
