@@ -7,5 +7,5 @@ export default createMiddleware({
 })
 
 export const config = {
-  matcher: ['/((?!api|studio|_next|.*\\..*).*)'],
+  matcher: ['/((?!api|studio|_next|_netlify|.*\\..*).*)'],
 }
