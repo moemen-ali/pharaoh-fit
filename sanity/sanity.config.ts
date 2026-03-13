@@ -1,0 +1,12 @@
+import { defineConfig } from 'sanity'
+import { structureTool } from 'sanity/structure'
+import * as schemas from './schemas'
+
+export default defineConfig({
+  name: 'pharaoh-fit',
+  title: 'Pharaoh Fit',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: 'production',
+  plugins: [structureTool()],
+  schema: { types: Object.values(schemas) },
+})
