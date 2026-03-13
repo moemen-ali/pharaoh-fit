@@ -2,13 +2,15 @@ export function SectionHeader({
   eyebrow,
   title,
   subtitle,
+  className,
 }: {
   eyebrow?: string
   title: string
   subtitle?: string
+  className?: string
 }) {
   return (
-    <div className="mb-10">
+    <div className={`mb-10 ${className ?? ''}`}>
       {eyebrow && (
         <p className="text-[10px] tracking-[0.3em] uppercase text-gold font-semibold mb-3">
           {eyebrow}

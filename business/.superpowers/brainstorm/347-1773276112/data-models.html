@@ -1,0 +1,70 @@
+<h2>Section 3 — Data Models</h2>
+<p class="subtitle">Sanity schemas that power the entire site. All fields support AR + EN via locale objects.</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-family:monospace; font-size:12px;">
+
+  <!-- Product -->
+  <div style="background:#0d0d0d; border:1px solid #ff6b35; border-radius:8px; padding:20px;">
+    <div style="color:#ff6b35; font-weight:bold; font-size:13px; margin-bottom:12px;">📦 Product</div>
+    <div style="color:#ffd700;">slug</div><div style="color:#777; margin-bottom:4px;">string — URL key</div>
+    <div style="color:#ffd700;">name</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+    <div style="color:#ffd700;">tagline</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+    <div style="color:#ffd700;">description</div><div style="color:#777; margin-bottom:4px;">locale { en, ar } — rich text</div>
+    <div style="color:#ffd700;">pharaohLore</div><div style="color:#777; margin-bottom:4px;">locale { en, ar } — rich text</div>
+    <div style="color:#ffd700;">images[]</div><div style="color:#777; margin-bottom:4px;">image array (Sanity CDN)</div>
+    <div style="color:#ffd700;">price</div><div style="color:#777; margin-bottom:4px;">number (EGP)</div>
+    <div style="color:#ffd700;">category</div><div style="color:#777; margin-bottom:4px;">ref → Category</div>
+    <div style="color:#ffd700;">nutrition</div><div style="color:#777; margin-bottom:4px;">ref → NutritionFacts</div>
+    <div style="color:#ffd700;">tags[]</div><div style="color:#777; margin-bottom:4px;">"pre-workout" | "weight-loss" | "muscle"</div>
+    <div style="color:#ffd700;">available</div><div style="color:#777; margin-bottom:4px;">boolean</div>
+    <div style="color:#ffd700;">featured</div><div style="color:#777; margin-bottom:4px;">boolean — shows on homepage</div>
+    <div style="color:#ffd700;">seo</div><div style="color:#777;">ref → SEOMeta</div>
+  </div>
+
+  <!-- NutritionFacts -->
+  <div style="background:#0d0d0d; border:1px solid #ffd700; border-radius:8px; padding:20px;">
+    <div style="color:#ffd700; font-weight:bold; font-size:13px; margin-bottom:12px;">🥗 NutritionFacts</div>
+    <div style="color:#ff6b35;">servingSize</div><div style="color:#777; margin-bottom:4px;">string e.g. "45g / 1 bar"</div>
+    <div style="color:#ff6b35;">calories</div><div style="color:#777; margin-bottom:4px;">number</div>
+    <div style="color:#ff6b35;">protein</div><div style="color:#777; margin-bottom:4px;">number (g)</div>
+    <div style="color:#ff6b35;">carbs</div><div style="color:#777; margin-bottom:4px;">number (g)</div>
+    <div style="color:#ff6b35;">fat</div><div style="color:#777; margin-bottom:4px;">number (g)</div>
+    <div style="color:#ff6b35;">fiber</div><div style="color:#777; margin-bottom:4px;">number (g)</div>
+    <div style="color:#ff6b35;">sugar</div><div style="color:#777; margin-bottom:4px;">number (g)</div>
+    <div style="color:#ff6b35;">sodium</div><div style="color:#777; margin-bottom:4px;">number (mg)</div>
+    <div style="color:#ff6b35;">ingredients</div><div style="color:#777; margin-bottom:4px;">locale { en, ar } — text</div>
+    <div style="color:#ff6b35;">allergens[]</div><div style="color:#777; margin-bottom:4px;">"gluten" | "nuts" | "dairy" | "soy"</div>
+    <div style="color:#ff6b35;">certifications[]</div><div style="color:#777;">e.g. "Halal", "No Preservatives"</div>
+  </div>
+
+  <!-- BlogPost -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">📝 BlogPost</div>
+    <div style="color:#ff6b35;">slug</div><div style="color:#777; margin-bottom:4px;">string</div>
+    <div style="color:#ff6b35;">title</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+    <div style="color:#ff6b35;">body</div><div style="color:#777; margin-bottom:4px;">locale { en, ar } — portable text</div>
+    <div style="color:#ff6b35;">coverImage</div><div style="color:#777; margin-bottom:4px;">image</div>
+    <div style="color:#ff6b35;">publishedAt</div><div style="color:#777; margin-bottom:4px;">datetime</div>
+    <div style="color:#ff6b35;">relatedProducts[]</div><div style="color:#777; margin-bottom:4px;">ref[] → Product</div>
+    <div style="color:#ff6b35;">seo</div><div style="color:#777;">ref → SEOMeta</div>
+  </div>
+
+  <!-- GymPartner + SEOMeta -->
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+      <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">🏋️ GymPartner</div>
+      <div style="color:#ff6b35;">name</div><div style="color:#777; margin-bottom:4px;">string</div>
+      <div style="color:#ff6b35;">city</div><div style="color:#777; margin-bottom:4px;">"Cairo" | "Alexandria" | "Other"</div>
+      <div style="color:#ff6b35;">address</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+      <div style="color:#ff6b35;">mapUrl</div><div style="color:#777; margin-bottom:4px;">Google Maps link</div>
+      <div style="color:#ff6b35;">logo</div><div style="color:#777;">image</div>
+    </div>
+    <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+      <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">🔍 SEOMeta (shared)</div>
+      <div style="color:#ff6b35;">metaTitle</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+      <div style="color:#ff6b35;">metaDescription</div><div style="color:#777; margin-bottom:4px;">locale { en, ar }</div>
+      <div style="color:#ff6b35;">ogImage</div><div style="color:#777;">image</div>
+    </div>
+  </div>
+
+</div>
