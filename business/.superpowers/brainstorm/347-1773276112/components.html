@@ -1,0 +1,87 @@
+<h2>Section 5 — Component Inventory</h2>
+<p class="subtitle">35 components organized by layer. All support RTL and bilingual props.</p>
+
+<div style="display:flex; flex-direction:column; gap:16px; font-family:monospace; font-size:12px;">
+
+  <!-- Layout -->
+  <div style="background:#0d0d0d; border:1px solid #ff6b35; border-radius:8px; padding:20px;">
+    <div style="color:#ff6b35; font-weight:bold; font-size:13px; margin-bottom:12px;">🏗️ LAYOUT (5)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ffd700;">RootLayout</div><div style="color:#777;">HTML shell, dir="rtl/ltr", font loading, theme vars</div>
+      <div style="color:#ffd700;">Navbar</div><div style="color:#777;">Logo, nav links, lang toggle (EN/AR), mobile hamburger</div>
+      <div style="color:#ffd700;">Footer</div><div style="color:#777;">Links, socials, brand tagline, Arabic/English columns</div>
+      <div style="color:#ffd700;">PageWrapper</div><div style="color:#777;">Max-width container, padding, RTL-aware</div>
+      <div style="color:#ffd700;">MobileMenu</div><div style="color:#777;">Slide-in drawer, full-screen overlay</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">🧭 NAVIGATION (4)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ffd700;">NavLink</div><div style="color:#777;">Active state, locale-aware href, hover underline</div>
+      <div style="color:#ffd700;">LangToggle</div><div style="color:#777;">EN ↔ AR switcher, persists via cookie, updates dir attr</div>
+      <div style="color:#ffd700;">Breadcrumb</div><div style="color:#777;">Home / Shop / Product — RTL-safe separators</div>
+      <div style="color:#ffd700;">BackToTop</div><div style="color:#777;">Floating button, appears after 400px scroll</div>
+    </div>
+  </div>
+
+  <!-- Product -->
+  <div style="background:#0d0d0d; border:1px solid #ffd700; border-radius:8px; padding:20px;">
+    <div style="color:#ffd700; font-weight:bold; font-size:13px; margin-bottom:12px;">📦 PRODUCT (8)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ff6b35;">ProductCard</div><div style="color:#777;">Image, name, price (EGP), macro badge, hover CTA</div>
+      <div style="color:#ff6b35;">ProductGrid</div><div style="color:#777;">Responsive 3-col grid, filter/sort controls</div>
+      <div style="color:#ff6b35;">ProductHero</div><div style="color:#777;">Full-bleed image, name, tagline, pharaoh badge</div>
+      <div style="color:#ff6b35;">ProductGallery</div><div style="color:#777;">Thumbnail strip + main image, touch swipe</div>
+      <div style="color:#ff6b35;">NutritionLabel</div><div style="color:#777;">FDA-style facts panel, bilingual, animated fill bars</div>
+      <div style="color:#ff6b35;">MacroBadge</div><div style="color:#777;">Protein / Cal / Fat pills — color-coded</div>
+      <div style="color:#ff6b35;">PharaoLoreBlock</div><div style="color:#777;">Full-width editorial section, hieroglyph accent</div>
+      <div style="color:#ff6b35;">RelatedProducts</div><div style="color:#777;">Horizontal scroll row of ProductCards</div>
+    </div>
+  </div>
+
+  <!-- Shop / Catalog -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">🛒 SHOP (4)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ffd700;">FilterBar</div><div style="color:#777;">Goal filter chips: All / Muscle / Weight Loss / Energy</div>
+      <div style="color:#ffd700;">SortDropdown</div><div style="color:#777;">Price / Protein / Calories — bilingual labels</div>
+      <div style="color:#ffd700;">EmptyState</div><div style="color:#777;">No results illustration + reset CTA</div>
+      <div style="color:#ffd700;">ProductCount</div><div style="color:#777;">"Showing 3 products" — locale-aware plurals</div>
+    </div>
+  </div>
+
+  <!-- Order Form -->
+  <div style="background:#0d0d0d; border:1px solid #ff6b35; border-radius:8px; padding:20px;">
+    <div style="color:#ff6b35; font-weight:bold; font-size:13px; margin-bottom:12px;">📋 ORDER FORM (5)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ffd700;">OrderForm</div><div style="color:#777;">Parent form with validation, submit handler, RTL layout</div>
+      <div style="color:#ffd700;">ProductSelector</div><div style="color:#777;">Checkbox list of products with qty steppers</div>
+      <div style="color:#ffd700;">FormField</div><div style="color:#777;">Input/select with label, error state, RTL-aware</div>
+      <div style="color:#ffd700;">SubmitButton</div><div style="color:#777;">Loading spinner, disabled state, success flash</div>
+      <div style="color:#ffd700;">OrderConfirmation</div><div style="color:#777;">Success screen, order summary, WhatsApp deep link</div>
+    </div>
+  </div>
+
+  <!-- UI Primitives -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:12px;">🎨 UI PRIMITIVES (9)</div>
+    <div style="display:grid; grid-template-columns:180px 1fr; gap:5px;">
+      <div style="color:#ffd700;">Button</div><div style="color:#777;">Primary / Secondary / Ghost variants, size sm/md/lg</div>
+      <div style="color:#ffd700;">Badge</div><div style="color:#777;">Tag pill — orange/gold/gray, bilingual text</div>
+      <div style="color:#ffd700;">SectionHeader</div><div style="color:#777;">Heading + subtitle + gold divider line</div>
+      <div style="color:#ffd700;">PharaoPattern</div><div style="color:#777;">SVG hieroglyph/geometric border divider</div>
+      <div style="color:#ffd700;">ImageOptimized</div><div style="color:#777;">next/image wrapper with aspect ratio + blur placeholder</div>
+      <div style="color:#ffd700;">RichText</div><div style="color:#777;">Renders Sanity portable text, RTL-aware prose</div>
+      <div style="color:#ffd700;">LoadingSkeleton</div><div style="color:#777;">Shimmer placeholders for products/blog cards</div>
+      <div style="color:#ffd700;">Toast</div><div style="color:#777;">Success/error notifications, RTL position-aware</div>
+      <div style="color:#ffd700;">SEOHead</div><div style="color:#777;">next/head wrapper: title, desc, OG, hreflang tags</div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:12px; background:#1a1a1a; border-left:3px solid #ffd700; padding:12px 16px; border-radius:4px; font-size:12px; color:#aaa;">
+  Total: <span style="color:#ffd700; font-weight:bold;">35 components</span> — all built with Tailwind CSS + CSS logical properties for RTL. No component library dependency, keeping the bundle lean.
+</div>

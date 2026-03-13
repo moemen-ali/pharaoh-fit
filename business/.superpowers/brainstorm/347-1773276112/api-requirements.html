@@ -1,0 +1,60 @@
+<h2>Section 4 — API Requirements</h2>
+<p class="subtitle">All endpoints and external integrations the site needs to function.</p>
+
+<div style="display:flex; flex-direction:column; gap:16px; font-family:monospace; font-size:12px;">
+
+  <!-- Sanity GROQ -->
+  <div style="background:#0d0d0d; border:1px solid #ff6b35; border-radius:8px; padding:20px;">
+    <div style="color:#ff6b35; font-weight:bold; font-size:13px; margin-bottom:4px;">📡 Sanity GROQ Queries (read-only, no custom API needed)</div>
+    <div style="color:#aaa; font-size:11px; margin-bottom:12px;">Called at build time (ISR) — not on every request. Sanity CDN handles caching.</div>
+    <div style="display:grid; grid-template-columns: 180px 1fr; gap:6px;">
+      <div style="color:#ffd700;">getAllProducts(locale)</div><div style="color:#777;">Homepage featured + /shop grid</div>
+      <div style="color:#ffd700;">getProductBySlug(slug, locale)</div><div style="color:#777;">/shop/[slug] full detail</div>
+      <div style="color:#ffd700;">getAllBlogPosts(locale)</div><div style="color:#777;">/blog listing page</div>
+      <div style="color:#ffd700;">getBlogPostBySlug(slug, locale)</div><div style="color:#777;">/blog/[slug] article</div>
+      <div style="color:#ffd700;">getAllGymPartners()</div><div style="color:#777;">/where-to-find map</div>
+      <div style="color:#ffd700;">getNutritionComparison()</div><div style="color:#777;">/nutrition comparison table</div>
+    </div>
+  </div>
+
+  <!-- Order API -->
+  <div style="background:#0d0d0d; border:1px solid #ffd700; border-radius:8px; padding:20px;">
+    <div style="color:#ffd700; font-weight:bold; font-size:13px; margin-bottom:4px;">📋 Order Submission — Next.js Route Handler</div>
+    <div style="color:#aaa; font-size:11px; margin-bottom:12px;">POST /api/order — server-side, never exposes Google credentials to client</div>
+    <div style="display:grid; grid-template-columns: 120px 1fr; gap:6px; margin-bottom:12px;">
+      <div style="color:#ff6b35;">Method</div><div style="color:#777;">POST</div>
+      <div style="color:#ff6b35;">Auth</div><div style="color:#777;">Google Service Account (env var) — server only</div>
+      <div style="color:#ff6b35;">Input</div><div style="color:#777;">{ name, phone, city, product[], qty, notes, locale }</div>
+      <div style="color:#ff6b35;">Action</div><div style="color:#777;">Appends row to Google Sheet via Sheets API v4</div>
+      <div style="color:#ff6b35;">Response</div><div style="color:#777;">{ success: true } or { error: string }</div>
+      <div style="color:#ff6b35;">Rate limit</div><div style="color:#777;">5 req/min per IP (Netlify Edge middleware)</div>
+    </div>
+    <div style="background:#1a1a1a; padding:10px; border-radius:4px; color:#aaa; font-size:11px;">
+      Google Sheet columns: Timestamp | Name | Phone | City | Products | Qty | Notes | Locale | Source
+    </div>
+  </div>
+
+  <!-- Netlify Functions -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:4px;">⚡ Netlify Edge Functions</div>
+    <div style="color:#aaa; font-size:11px; margin-bottom:12px;">Lightweight middleware running at the edge — no cold starts</div>
+    <div style="display:grid; grid-template-columns: 200px 1fr; gap:6px;">
+      <div style="color:#ff6b35;">i18n locale detection</div><div style="color:#777;">Auto-redirect / → /en or /ar based on Accept-Language header</div>
+      <div style="color:#ff6b35;">Rate limiter</div><div style="color:#777;">Protect /api/order from abuse</div>
+      <div style="color:#ff6b35;">Studio auth guard</div><div style="color:#777;">Password-protect /studio route</div>
+    </div>
+  </div>
+
+  <!-- ISR / Revalidation -->
+  <div style="background:#0d0d0d; border:1px solid #555; border-radius:8px; padding:20px;">
+    <div style="color:#aaa; font-weight:bold; font-size:13px; margin-bottom:4px;">🔄 Sanity Webhook → Netlify Build Hook</div>
+    <div style="color:#aaa; font-size:11px; margin-bottom:12px;">When CMS content changes, trigger a Netlify rebuild automatically</div>
+    <div style="display:grid; grid-template-columns: 160px 1fr; gap:6px;">
+      <div style="color:#ff6b35;">Trigger</div><div style="color:#777;">Sanity document publish event</div>
+      <div style="color:#ff6b35;">Target</div><div style="color:#777;">Netlify build webhook URL (env var in Sanity)</div>
+      <div style="color:#ff6b35;">Revalidation</div><div style="color:#777;">next/cache revalidateTag per content type</div>
+      <div style="color:#ff6b35;">Fallback</div><div style="color:#777;">stale-while-revalidate — old content shown until rebuild</div>
+    </div>
+  </div>
+
+</div>
