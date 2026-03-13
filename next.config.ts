@@ -1,6 +1,8 @@
-import { withNextIntl } from 'next-intl/plugin'
+import createNextIntlPlugin from 'next-intl/plugin'
 
-const nextConfig = withNextIntl('./src/i18n.ts')({
+const withNextIntl = createNextIntlPlugin('./src/i18n.ts')
+
+const nextConfig = withNextIntl({
   images: {
     remotePatterns: [{ hostname: 'cdn.sanity.io' }],
   },
