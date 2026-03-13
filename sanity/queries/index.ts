@@ -76,17 +76,17 @@ export async function getBlogPostBySlug(slug: string, locale: Locale) {
   )
 }
 
-export async function getAllGymPartners() {
+export async function getAllGymPartners(locale: Locale) {
   return client.fetch(
-    `*[_type == "gymPartner"] | order(city asc) { _id, name, city, address, mapUrl, logo }`,
+    `*[_type == "gymPartner"] | order(city asc) { _id, name, city, "address": address.${locale}, mapUrl, logo }`,
     {},
     { next: { revalidate: 86400, tags: ['partners'] } }
   )
 }
 
-export async function getAllPopUpEvents() {
+export async function getAllPopUpEvents(locale: Locale) {
   return client.fetch(
-    `*[_type == "popUpEvent" && active == true] | order(date asc) { _id, title, date, endDate, location, city }`,
+    `*[_type == "popUpEvent" && active == true] | order(date asc) { _id, "title": title.${locale}, date, endDate, "location": location.${locale}, city }`,
     {},
     { next: { revalidate: 3600, tags: ['events'] } }
   )
