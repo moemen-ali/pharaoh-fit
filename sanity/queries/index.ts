@@ -96,7 +96,7 @@ export async function getNutritionComparison() {
   return client.fetch(
     `*[_type == "product"] | order(_createdAt asc) {
       "slug": slug.current,
-      "name": { en: name.en, ar: name.ar },
+      "name": { "en": name.en, "ar": name.ar },
       price,
       "nutrition": nutrition->{ calories, protein, carbs, fat, fiber }
     }`,
