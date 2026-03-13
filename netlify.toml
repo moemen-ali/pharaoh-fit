@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[edge_functions]]
+  path = "/"
+  function = "locale-detection"
+
+[[edge_functions]]
+  path = "/api/order"
+  function = "rate-limiter"
+
+[[edge_functions]]
+  path = "/api/contact"
+  function = "rate-limiter"
+
+[[edge_functions]]
+  path = "/studio/*"
+  function = "studio-auth"
